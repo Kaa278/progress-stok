@@ -1,0 +1,149 @@
+body {
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 240px;
+  background: linear-gradient(180deg, #f9d66b 0%, #f4c542 100%);
+  color: #2c2c2c;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid #f1e4b1;
+}
+
+
+.sidebar h4 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  color: black;
+  text-decoration: none;
+  padding: 12px 20px;
+  display: block;
+  border-radius: 8px;
+  margin: 4px 12px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #ffffff33;
+}
+
+.main-content {
+  margin-left: 260px;
+  padding: 30px;
+}
+
+.card {
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table thead {
+  background-color: #e9ecef;
+}
+
+.section-title {
+  background-color: #e9ecef;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+input[type="number"] {
+  width: 80px;
+  text-align: center;
+}
+
+.img-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(90deg, #f9d66b 0%, #f4c542 100%);
+    padding: 10px;
+    box-shadow: none;
+    border: none;
+    overflow-x: auto;
+  }
+
+  .sidebar h4 {
+    display: none; /* biar header sidebar gak makan tempat di hp */
+  }
+
+  .sidebar a {
+    flex: 1;
+    text-align: center;
+    margin: 0 4px;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .sidebar a:hover,
+  .sidebar a.active {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .card {
+    margin-bottom: 20px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 600px; /* biar tabel gak pecah di layar kecil */
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar a {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 10px;
+  }
+}
