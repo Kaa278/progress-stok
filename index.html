@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Manajemen Stok Cabang</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 240px;
+      background-color: #0d6efd;
+      color: white;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h4 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+      border-radius: 8px;
+      margin: 4px 12px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #ffffff33;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 260px;
+      padding: 30px;
+    }
+
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+      background-color: #e9ecef;
+    }
+
+    .section-title {
+      background-color: #e9ecef;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    input[type="number"] {
+      width: 80px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4>👑 Admin Panel</h4>
+    <a href="#">🏠 Dashboard</a>
+    <a href="#">💰 Omset</a>
+    <a href="#" class="active">📦 Stok</a>
+    <a href="#">📊 Laporan</a>
+    <a href="#">🧑‍💼 Profil Admin</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="container-fluid">
+
+      <h3 class="fw-bold mb-4">📦 Manajemen Stok Barang</h3>
+
+<!-- Tombol Tambah Barang -->
+<div class="text-center mb-3">
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Barang</button>
+</div>
+
+<!-- Modal Tambah Barang -->
+<div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modalTambahLabel">Tambah Barang Baru</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Nama Barang</label>
+            <input type="text" id="namaBarangBaru" class="form-control" placeholder="Contoh: Ikan Tuna">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Stok Awal</label>
+            <input type="number" id="stokBarangBaru" class="form-control" min="0" placeholder="Contoh: 10">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Cabang Tujuan</label>
+            <select id="cabangTujuan" class="form-select">
+              <option value="semua">Semua Cabang</option>
+              <option value="A">Cabang A</option>
+              <option value="B">Cabang B</option>
+              <option value="C">Cabang C</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Gambar Barang</label>
+            <input type="file" id="gambarBarangBaru" class="form-control" accept="image/*">
+            <small class="text-muted">* keri wae lah cik, malazz
+            </small>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-primary" id="btnSimpanBarang">Simpan Barang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+      <!-- Daftar Barang -->
+      <div class="card p-4">
+        <h5 class="mb-3">Daftar Barang per Cabang</h5>
+
+        <!-- Cabang A -->
+        <div class="section-title">🏪 Cabang A</div>
+        <table class="table table-bordered align-middle mb-4">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Barang</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelCabangA"></tbody>
+        </table>
+
+        <!-- Cabang B -->
+        <div class="section-title">🏪 Cabang B</div>
+        <table class="table table-bordered align-middle mb-4">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Barang</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelCabangB"></tbody>
+        </table>
+
+        <!-- Cabang C -->
+        <div class="section-title">🏪 Cabang C</div>
+        <table class="table table-bordered align-middle mb-2">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Barang</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelCabangC"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<script>
+  // ========== 🔹 DATA AWAL (LOCALSTORAGE) 🔹 ==========
+  let stokBarang = JSON.parse(localStorage.getItem("stokBarang")) || [
+    { id: 1, nama: "Cumi Segar", namaA: "Cumi Segar", namaB: "Cumi Segar", namaC: "Cumi Segar", tipe: "wajib", stokA: 20, stokB: 15, stokC: 10 },
+    { id: 2, nama: "Minyak Goreng", namaA: "Minyak Goreng", namaB: "Minyak Goreng", namaC: "Minyak Goreng", tipe: "wajib", stokA: 30, stokB: 25, stokC: 20 },
+    { id: 3, nama: "Bumbu Marinasi", namaA: "Bumbu Marinasi", namaB: "Bumbu Marinasi", namaC: "Bumbu Marinasi", tipe: "wajib", stokA: 10, stokB: 10, stokC: 5 }
+  ];
+
+  // Normalisasi data lama agar kompatibel
+  stokBarang = stokBarang.map(b => ({
+    ...b,
+    namaA: b.namaA ?? b.nama,
+    namaB: b.namaB ?? b.nama,
+    namaC: b.namaC ?? b.nama
+  }));
+
+  const tabelA = document.getElementById("tabelCabangA");
+  const tabelB = document.getElementById("tabelCabangB");
+  const tabelC = document.getElementById("tabelCabangC");
+
+  // ========== 🔹 RENDER SEMUA CABANG 🔹 ==========
+  function renderSemuaCabang() {
+    renderTabel(tabelA, "A");
+    renderTabel(tabelB, "B");
+    renderTabel(tabelC, "C");
+  }
+
+  function renderTabel(target, cabang) {
+    target.innerHTML = "";
+    let wajib = stokBarang.filter(b => b.tipe === "wajib");
+    wajib.forEach((b, i) => {
+      const stokKey = `stok${cabang}`;
+      const namaKey = `nama${cabang}`;
+      const displayName = b[namaKey] ?? "";
+      const stokValue = b[stokKey] ?? 0;
+
+      // tampilkan hanya jika barang tersedia untuk cabang itu
+      if (displayName.trim() !== "") {
+        target.innerHTML += `
+          <tr id="row-${cabang}-${b.id}">
+            <td>${i + 1}</td>
+            <td id="cell-name-${cabang}-${b.id}">${displayName}</td>
+            <td>
+              <input type="number" min="0" value="${stokValue}" id="stok-${cabang}-${b.id}" disabled />
+            </td>
+            <td>
+              <button class="btn btn-sm btn-warning me-1" onclick="editStok(${b.id}, '${cabang}')">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="hapusBarang(${b.id})">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }
+    });
+  }
+
+  // ========== 🔹 EDIT STOK 🔹 ==========
+  function editStok(id, cabang) {
+    const barang = stokBarang.find(b => b.id === id);
+    const row = document.getElementById(`row-${cabang}-${id}`);
+    const stokKey = `stok${cabang}`;
+    const namaKey = `nama${cabang}`;
+    const currentName = barang[namaKey] ?? "";
+    const currentStok = barang[stokKey] ?? 0;
+
+    row.innerHTML = `
+      <td>—</td>
+      <td><input type="text" id="editNama-${cabang}-${id}" class="form-control form-control-sm" value="${currentName}"></td>
+      <td><input type="number" id="editStok-${cabang}-${id}" class="form-control form-control-sm text-center" value="${currentStok}" min="0"></td>
+      <td>
+        <button class="btn btn-sm btn-success me-1" onclick="simpanEdit(${id}, '${cabang}')">Simpan</button>
+        <button class="btn btn-sm btn-secondary" onclick="batalEdit()">Batal</button>
+      </td>
+    `;
+  }
+
+  // ========== 🔹 SIMPAN EDIT 🔹 ==========
+  function simpanEdit(id, cabang) {
+    const barang = stokBarang.find(b => b.id === id);
+    const stokKey = `stok${cabang}`;
+    const namaKey = `nama${cabang}`;
+
+    const namaBaru = document.getElementById(`editNama-${cabang}-${id}`).value.trim();
+    const stokBaru = Number(document.getElementById(`editStok-${cabang}-${id}`).value);
+
+    if (!namaBaru) return alert("Nama barang tidak boleh kosong!");
+
+    barang[namaKey] = namaBaru;
+    barang[stokKey] = stokBaru;
+
+    localStorage.setItem("stokBarang", JSON.stringify(stokBarang));
+    renderSemuaCabang();
+  }
+
+  function batalEdit() {
+    renderSemuaCabang();
+  }
+
+  // ========== 🔹 TAMBAH BARANG BARU DENGAN PILIH CABANG 🔹 ==========
+  const btnSimpanBarang = document.getElementById("btnSimpanBarang");
+
+ btnSimpanBarang.addEventListener("click", () => {
+  const nama = document.getElementById("namaBarangBaru").value.trim();
+  const stokAwal = Number(document.getElementById("stokBarangBaru").value);
+  const gambar = document.getElementById("gambarBarangBaru").value;
+  const cabang = document.getElementById("cabangTujuan").value;
+
+  if (!nama) return alert("Nama barang tidak boleh kosong!");
+  if (isNaN(stokAwal) || stokAwal < 0) return alert("Masukkan stok awal yang valid!");
+
+  const barangBaru = {
+    id: Date.now(),
+    nama,
+    namaA: "",
+    namaB: "",
+    namaC: "",
+    tipe: "wajib",
+    stokA: 0,
+    stokB: 0,
+    stokC: 0,
+    gambar
+  };
+
+  // Tentukan cabang tujuan
+  if (cabang === "semua") {
+    barangBaru.namaA = barangBaru.namaB = barangBaru.namaC = nama;
+    barangBaru.stokA = barangBaru.stokB = barangBaru.stokC = stokAwal;
+  } else {
+    barangBaru[`nama${cabang}`] = nama;
+    barangBaru[`stok${cabang}`] = stokAwal;
+  }
+
+  stokBarang.push(barangBaru);
+  localStorage.setItem("stokBarang", JSON.stringify(stokBarang));
+
+  // Reset form input
+  document.getElementById("namaBarangBaru").value = "";
+  document.getElementById("stokBarangBaru").value = "";
+  document.getElementById("gambarBarangBaru").value = "";
+  document.getElementById("cabangTujuan").value = "semua";
+
+  // ✅ Tutup modal dengan cara paling aman (tanpa ngestuck)
+  const modalEl = document.getElementById("modalTambah");
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modal.hide();
+
+  // Tunggu sedikit, lalu bersihkan backdrop sisa (biar ga nyangkut)
+  setTimeout(() => {
+    document.querySelectorAll(".modal-backdrop").forEach(el => el.remove());
+    document.body.classList.remove("modal-open");
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+  }, 300);
+
+  renderSemuaCabang();
+});
+
+  // ========== 🔹 HAPUS BARANG 🔹 ==========
+  function hapusBarang(id) {
+    if (confirm("Yakin ingin menghapus barang ini dari semua cabang?")) {
+      stokBarang = stokBarang.filter(b => b.id !== id);
+      localStorage.setItem("stokBarang", JSON.stringify(stokBarang));
+      renderSemuaCabang();
+    }
+  }
+
+  // ========== 🔹 RENDER SAAT PERTAMA 🔹 ==========
+  renderSemuaCabang();
+</script>
+
+
+
+<!-- ✅ Tambahkan baris ini -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+</body>
+</html>
